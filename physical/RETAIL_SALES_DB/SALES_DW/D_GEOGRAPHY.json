@@ -1,0 +1,7 @@
+{
+  "physicalTable" : {
+    "name" : "D_GEOGRAPHY",
+    "sourceTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.DIM_GEOGRAPHY",
+    "overrideSourceCacheSetting" : false
+  }
+}

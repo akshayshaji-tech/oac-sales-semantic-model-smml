@@ -1,0 +1,26 @@
+{
+  "physicalTable" : {
+    "name" : "DIM_CUSTOMER",
+    "sourceType" : "TABLE",
+    "physicalColumns" : [ {
+      "name" : "CUSTOMER_KEY",
+      "dataType" : "NUMERIC",
+      "length" : 0,
+      "nullable" : false
+    }, {
+      "name" : "CUSTOMER_NAME",
+      "dataType" : "VARCHAR",
+      "length" : 60,
+      "nullable" : true
+    }, {
+      "name" : "SEGMENT",
+      "dataType" : "VARCHAR",
+      "length" : 20,
+      "nullable" : true
+    } ],
+    "caching" : {
+      "enable" : true,
+      "expiryTime" : 0
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "physicalTable" : {
+    "name" : "F_SALES",
+    "sourceTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.FACT_SALES",
+    "overrideSourceCacheSetting" : false,
+    "joins" : [ {
+      "rightTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.D_DATE",
+      "useJoinExpression" : false,
+      "joinConditions" : [ {
+        "leftColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.DATE_KEY",
+        "rightColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.DATE_KEY"
+      } ],
+      "joinType" : "INNER",
+      "cardinality" : "MANY_TO_ONE"
+    }, {
+      "rightTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.D_PRODUCT",
+      "useJoinExpression" : false,
+      "joinConditions" : [ {
+        "leftColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.PRODUCT_KEY",
+        "rightColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.PRODUCT_KEY"
+      } ],
+      "joinType" : "INNER",
+      "cardinality" : "MANY_TO_ONE"
+    }, {
+      "rightTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.D_CUSTOMER",
+      "useJoinExpression" : false,
+      "joinConditions" : [ {
+        "leftColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.CUSTOMER_KEY",
+        "rightColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_CUSTOMER.CUSTOMER_KEY"
+      } ],
+      "joinType" : "INNER",
+      "cardinality" : "MANY_TO_ONE"
+    }, {
+      "rightTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY",
+      "useJoinExpression" : false,
+      "joinConditions" : [ {
+        "leftColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.GEOGRAPHY_KEY",
+        "rightColumn" : "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.GEOGRAPHY_KEY"
+      } ],
+      "joinType" : "INNER",
+      "cardinality" : "MANY_TO_ONE"
+    } ]
+  }
+}

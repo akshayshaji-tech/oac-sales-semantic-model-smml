@@ -1,0 +1,36 @@
+{
+  "physicalTable" : {
+    "name" : "DIM_GEOGRAPHY",
+    "sourceType" : "TABLE",
+    "physicalColumns" : [ {
+      "name" : "GEOGRAPHY_KEY",
+      "dataType" : "NUMERIC",
+      "length" : 0,
+      "nullable" : false
+    }, {
+      "name" : "REGION_NAME",
+      "dataType" : "VARCHAR",
+      "length" : 30,
+      "nullable" : true
+    }, {
+      "name" : "COUNTRY_NAME",
+      "dataType" : "VARCHAR",
+      "length" : 40,
+      "nullable" : true
+    }, {
+      "name" : "STATE_NAME",
+      "dataType" : "VARCHAR",
+      "length" : 40,
+      "nullable" : true
+    }, {
+      "name" : "CITY_NAME",
+      "dataType" : "VARCHAR",
+      "length" : 40,
+      "nullable" : true
+    } ],
+    "caching" : {
+      "enable" : true,
+      "expiryTime" : 0
+    }
+  }
+}

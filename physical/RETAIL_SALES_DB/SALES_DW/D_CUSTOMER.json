@@ -1,0 +1,7 @@
+{
+  "physicalTable" : {
+    "name" : "D_CUSTOMER",
+    "sourceTable" : "physicalTable:RETAIL_SALES_DB.SALES_DW.DIM_CUSTOMER",
+    "overrideSourceCacheSetting" : false
+  }
+}
