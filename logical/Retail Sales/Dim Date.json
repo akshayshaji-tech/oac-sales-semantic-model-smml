@@ -2,6 +2,7 @@
   "logicalTable" : {
     "name" : "Dim Date",
     "type" : "DIMENSION",
+    "primaryKey" : [ "Date Key" ],
     "logicalColumns" : [ {
       "name" : "Date Key",
       "dataType" : "NUMERIC",
@@ -29,7 +30,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.FULL_DATE" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Detail"
     }, {
       "name" : "Day Name",
       "dataType" : "VARCHAR",
@@ -43,7 +45,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.DAY_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Detail"
     }, {
       "name" : "Day of Month",
       "dataType" : "NUMERIC",
@@ -57,7 +60,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.DAY_OF_MONTH" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Detail"
     }, {
       "name" : "Month Key",
       "dataType" : "NUMERIC",
@@ -71,7 +75,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.MONTH_KEY" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Month"
     }, {
       "name" : "Month Number",
       "dataType" : "NUMERIC",
@@ -85,7 +90,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.MONTH_NUM" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Month"
     }, {
       "name" : "Month Name",
       "dataType" : "VARCHAR",
@@ -99,7 +105,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.MONTH_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Month"
     }, {
       "name" : "Month",
       "dataType" : "VARCHAR",
@@ -113,7 +120,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.MONTH_LABEL" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Month"
     }, {
       "name" : "Quarter Key",
       "dataType" : "NUMERIC",
@@ -127,7 +135,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.QUARTER_KEY" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Quater"
     }, {
       "name" : "Quarter",
       "dataType" : "VARCHAR",
@@ -141,7 +150,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.QUARTER_LABEL" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Quater"
     }, {
       "name" : "Year",
       "dataType" : "NUMERIC",
@@ -155,7 +165,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_DATE.YEAR_NUM" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Year"
     } ],
     "logicalTableSources" : [ {
       "name" : "D_DATE",
@@ -167,6 +178,50 @@
       "enableFragmentSelection" : false,
       "distinctValues" : false
     } ],
-    "primaryKey" : [ "Date Key" ]
+    "hierarchyType" : "TIME",
+    "levelBasedHierarchy" : {
+      "defaultRootLevel" : "Total",
+      "logicalLevels" : [ {
+        "name" : "Total",
+        "numberOfElements" : 1,
+        "grandTotalLevel" : true,
+        "disableAggregateToHigherLevel" : false
+      }, {
+        "name" : "Detail",
+        "numberOfElements" : 730,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Date Key" ],
+        "displayKey" : "Date Key"
+      }, {
+        "name" : "Year",
+        "numberOfElements" : 2,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Year" ],
+        "displayKey" : "Year",
+        "chronologicalKey" : [ "Year" ]
+      }, {
+        "name" : "Quater",
+        "numberOfElements" : 8,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Quarter Key" ],
+        "displayKey" : "Quarter Key",
+        "chronologicalKey" : [ "Quarter Key" ]
+      }, {
+        "name" : "Month",
+        "numberOfElements" : 24,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Month Key" ],
+        "displayKey" : "Month Key",
+        "chronologicalKey" : [ "Month Key" ]
+      } ],
+      "logicalHierarchies" : [ {
+        "name" : "Date Hierarchy",
+        "levels" : [ "Total", "Year", "Quater", "Month", "Detail" ]
+      } ]
+    }
   }
 }
