@@ -182,7 +182,7 @@
         "displayKey" : "Subcategory Name"
       } ],
       "logicalHierarchies" : [ {
-        "name" : "H1",
+        "name" : "Product Hierarchy",
         "levels" : [ "Total", "Category", "Subcategory", "Product" ]
       } ]
     }
