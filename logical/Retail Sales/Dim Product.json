@@ -2,6 +2,7 @@
   "logicalTable" : {
     "name" : "Dim Product",
     "type" : "DIMENSION",
+    "primaryKey" : [ "Product Key" ],
     "logicalColumns" : [ {
       "name" : "Product Key",
       "dataType" : "NUMERIC",
@@ -15,7 +16,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.PRODUCT_KEY" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Product"
     }, {
       "name" : "Product SKU",
       "dataType" : "VARCHAR",
@@ -29,7 +31,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SKU" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Product"
     }, {
       "name" : "Product Name",
       "dataType" : "VARCHAR",
@@ -43,7 +46,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.PRODUCT_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Product"
     }, {
       "name" : "Subcategory ID",
       "dataType" : "NUMERIC",
@@ -57,7 +61,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SUBCATEGORY_ID" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Subcategory"
     }, {
       "name" : "Subcategory Name",
       "dataType" : "VARCHAR",
@@ -71,7 +76,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SUBCATEGORY_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Category"
     }, {
       "name" : "Category ID",
       "dataType" : "NUMERIC",
@@ -85,7 +91,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.CATEGORY_ID" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Category"
     }, {
       "name" : "Category Name",
       "dataType" : "VARCHAR",
@@ -99,7 +106,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.CATEGORY_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Category"
     }, {
       "name" : "Unit Price",
       "dataType" : "NUMERIC",
@@ -113,7 +121,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.UNIT_PRICE" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Product"
     }, {
       "name" : "Unit Cost",
       "dataType" : "NUMERIC",
@@ -127,7 +136,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.UNIT_COST" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Product"
     } ],
     "logicalTableSources" : [ {
       "name" : "D_PRODUCT",
@@ -139,6 +149,42 @@
       "enableFragmentSelection" : false,
       "distinctValues" : false
     } ],
-    "primaryKey" : [ "Product Key" ]
+    "hierarchyType" : "LEVEL_BASED",
+    "levelBasedHierarchy" : {
+      "defaultRootLevel" : "Total",
+      "ragged" : false,
+      "skipped" : false,
+      "logicalLevels" : [ {
+        "name" : "Total",
+        "numberOfElements" : 1,
+        "grandTotalLevel" : true,
+        "disableAggregateToHigherLevel" : false
+      }, {
+        "name" : "Product",
+        "numberOfElements" : 27,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Product Key" ],
+        "displayKey" : "Product Key"
+      }, {
+        "name" : "Category",
+        "numberOfElements" : 3,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Category ID" ],
+        "displayKey" : "Category Name"
+      }, {
+        "name" : "Subcategory",
+        "numberOfElements" : 9,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Subcategory ID" ],
+        "displayKey" : "Subcategory Name"
+      } ],
+      "logicalHierarchies" : [ {
+        "name" : "H1",
+        "levels" : [ "Total", "Category", "Subcategory", "Product" ]
+      } ]
+    }
   }
 }
