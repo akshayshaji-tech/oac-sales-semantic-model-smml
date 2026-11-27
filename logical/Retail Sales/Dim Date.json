@@ -192,7 +192,7 @@
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Date Key" ],
-        "displayKey" : "Date Key"
+        "displayKey" : "Full Date"
       }, {
         "name" : "Year",
         "numberOfElements" : 2,
@@ -207,7 +207,7 @@
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Quarter Key" ],
-        "displayKey" : "Quarter Key",
+        "displayKey" : "Quarter",
         "chronologicalKey" : [ "Quarter Key" ]
       }, {
         "name" : "Month",
@@ -215,7 +215,7 @@
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Month Key" ],
-        "displayKey" : "Month Key",
+        "displayKey" : "Month",
         "chronologicalKey" : [ "Month Key" ]
       } ],
       "logicalHierarchies" : [ {
