@@ -188,14 +188,14 @@
         "disableAggregateToHigherLevel" : false
       }, {
         "name" : "Detail",
-        "numberOfElements" : 730,
+        "numberOfElements" : 1096,
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Date Key" ],
         "displayKey" : "Full Date"
       }, {
         "name" : "Year",
-        "numberOfElements" : 2,
+        "numberOfElements" : 3,
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Year" ],
@@ -203,7 +203,7 @@
         "chronologicalKey" : [ "Year" ]
       }, {
         "name" : "Quater",
-        "numberOfElements" : 8,
+        "numberOfElements" : 12,
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Quarter Key" ],
@@ -211,7 +211,7 @@
         "chronologicalKey" : [ "Quarter Key" ]
       }, {
         "name" : "Month",
-        "numberOfElements" : 24,
+        "numberOfElements" : 36,
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Month Key" ],
