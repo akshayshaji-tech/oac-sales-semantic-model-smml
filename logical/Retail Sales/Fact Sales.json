@@ -252,6 +252,64 @@
           "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalColumn:Retail Sales.Fact Sales.COGS" ]
         }
       }
+    }, {
+      "name" : "Net Revenue - All Products",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "F_SALES",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.NET_REVENUE" ]
+          }
+        } ]
+      },
+      "aggregation" : {
+        "rule" : "SUM",
+        "aggregateByLevels" : [ "logicalLevel:Retail Sales.Dim Product.Total" ]
+      }
+    }, {
+      "name" : "Net Revenue - Category Total",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "F_SALES",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.F_SALES.NET_REVENUE" ]
+          }
+        } ]
+      },
+      "aggregation" : {
+        "rule" : "SUM",
+        "aggregateByLevels" : [ "logicalLevel:Retail Sales.Dim Product.Category" ]
+      }
+    }, {
+      "name" : "% of All Products",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "%1 / %2",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalColumn:Retail Sales.Fact Sales.Net Revenue - All Products" ]
+        }
+      }
+    }, {
+      "name" : "% of Category",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "%1 / %2",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalColumn:Retail Sales.Fact Sales.Net Revenue - Category Total" ]
+        }
+      }
     } ],
     "logicalTableSources" : [ {
       "name" : "F_SALES",
