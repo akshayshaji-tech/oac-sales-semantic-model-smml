@@ -2,6 +2,7 @@
   "logicalTable" : {
     "name" : "Dim Geography",
     "type" : "DIMENSION",
+    "primaryKey" : [ "Geography Key" ],
     "logicalColumns" : [ {
       "name" : "Geography Key",
       "dataType" : "NUMERIC",
@@ -15,7 +16,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.GEOGRAPHY_KEY" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "City"
     }, {
       "name" : "Region Name",
       "dataType" : "VARCHAR",
@@ -29,7 +31,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.REGION_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Region"
     }, {
       "name" : "Country Name",
       "dataType" : "VARCHAR",
@@ -43,7 +46,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.COUNTRY_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "Country"
     }, {
       "name" : "State Name",
       "dataType" : "VARCHAR",
@@ -57,7 +61,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.STATE_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "State"
     }, {
       "name" : "City Name",
       "dataType" : "VARCHAR",
@@ -71,7 +76,8 @@
             "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.CITY_NAME" ]
           }
         } ]
-      }
+      },
+      "logicalLevel" : "City"
     } ],
     "logicalTableSources" : [ {
       "name" : "D_GEOGRAPHY",
@@ -83,6 +89,49 @@
       "enableFragmentSelection" : false,
       "distinctValues" : false
     } ],
-    "primaryKey" : [ "Geography Key" ]
+    "hierarchyType" : "LEVEL_BASED",
+    "levelBasedHierarchy" : {
+      "defaultRootLevel" : "Total",
+      "ragged" : false,
+      "skipped" : false,
+      "logicalLevels" : [ {
+        "name" : "Total",
+        "numberOfElements" : 1,
+        "grandTotalLevel" : true,
+        "disableAggregateToHigherLevel" : false
+      }, {
+        "name" : "City",
+        "numberOfElements" : 12,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Geography Key" ],
+        "displayKey" : "City Name"
+      }, {
+        "name" : "Region",
+        "numberOfElements" : 3,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Region Name" ],
+        "displayKey" : "Region Name"
+      }, {
+        "name" : "Country",
+        "numberOfElements" : 9,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "Country Name" ],
+        "displayKey" : "Country Name"
+      }, {
+        "name" : "State",
+        "numberOfElements" : 12,
+        "grandTotalLevel" : false,
+        "disableAggregateToHigherLevel" : false,
+        "primaryKey" : [ "State Name" ],
+        "displayKey" : "State Name"
+      } ],
+      "logicalHierarchies" : [ {
+        "name" : "Geography Hierarchy",
+        "levels" : [ "Total", "Region", "Country", "State", "City" ]
+      } ]
+    }
   }
 }
