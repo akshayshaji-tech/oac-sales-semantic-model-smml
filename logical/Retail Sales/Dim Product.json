@@ -77,7 +77,7 @@
           }
         } ]
       },
-      "logicalLevel" : "Category"
+      "logicalLevel" : "Subcategory"
     }, {
       "name" : "Category ID",
       "dataType" : "NUMERIC",
