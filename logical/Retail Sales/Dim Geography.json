@@ -1,0 +1,88 @@
+{
+  "logicalTable" : {
+    "name" : "Dim Geography",
+    "type" : "DIMENSION",
+    "logicalColumns" : [ {
+      "name" : "Geography Key",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_GEOGRAPHY",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.GEOGRAPHY_KEY" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Region Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_GEOGRAPHY",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.REGION_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Country Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_GEOGRAPHY",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.COUNTRY_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "State Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_GEOGRAPHY",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.STATE_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "City Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_GEOGRAPHY",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY.CITY_NAME" ]
+          }
+        } ]
+      }
+    } ],
+    "logicalTableSources" : [ {
+      "name" : "D_GEOGRAPHY",
+      "disable" : false,
+      "tableMapping" : {
+        "tables" : [ "physicalTable:RETAIL_SALES_DB.SALES_DW.D_GEOGRAPHY" ]
+      },
+      "combineWithOtherFragments" : false,
+      "enableFragmentSelection" : false,
+      "distinctValues" : false
+    } ],
+    "primaryKey" : [ "Geography Key" ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "logicalTable" : {
+    "name" : "Dim Product",
+    "type" : "DIMENSION",
+    "logicalColumns" : [ {
+      "name" : "Product Key",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.PRODUCT_KEY" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Product SKU",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SKU" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Product Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.PRODUCT_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Subcategory ID",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SUBCATEGORY_ID" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Subcategory Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.SUBCATEGORY_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Category ID",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.CATEGORY_ID" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Category Name",
+      "dataType" : "VARCHAR",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.CATEGORY_NAME" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Unit Price",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.UNIT_PRICE" ]
+          }
+        } ]
+      }
+    }, {
+      "name" : "Unit Cost",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "PHYSICAL_COLUMNS",
+        "physicalMappings" : [ {
+          "logicalTableSource" : "D_PRODUCT",
+          "physicalExpression" : {
+            "expressionTemplate" : "%1",
+            "expressionObjects" : [ "physicalColumn:RETAIL_SALES_DB.SALES_DW.D_PRODUCT.UNIT_COST" ]
+          }
+        } ]
+      }
+    } ],
+    "logicalTableSources" : [ {
+      "name" : "D_PRODUCT",
+      "disable" : false,
+      "tableMapping" : {
+        "tables" : [ "physicalTable:RETAIL_SALES_DB.SALES_DW.D_PRODUCT" ]
+      },
+      "combineWithOtherFragments" : false,
+      "enableFragmentSelection" : false,
+      "distinctValues" : false
+    } ],
+    "primaryKey" : [ "Product Key" ]
+  }
+}
