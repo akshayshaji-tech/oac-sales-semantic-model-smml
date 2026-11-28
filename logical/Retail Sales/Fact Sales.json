@@ -310,6 +310,72 @@
           "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalColumn:Retail Sales.Fact Sales.Net Revenue - Category Total" ]
         }
       }
+    }, {
+      "name" : "Net Revenue PY",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "AGO( %1 , %2 , 1)",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalLevel:Retail Sales.Dim Date.Year" ]
+        }
+      }
+    }, {
+      "name" : "Net Revenue YoY %",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "CASE WHEN %1 = 0 THEN NULL ELSE \n(%2 - %1)/ %1\nEND",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue PY", "logicalColumn:Retail Sales.Fact Sales.Net Revenue" ]
+        }
+      }
+    }, {
+      "name" : "Net Revenue YTD",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "TODATE( %1 , %2 )",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalLevel:Retail Sales.Dim Date.Year" ]
+        }
+      }
+    }, {
+      "name" : "Net Revenue PYTD",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "AGO( %1 , %2 , 1)",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue YTD", "logicalLevel:Retail Sales.Dim Date.Year" ]
+        }
+      }
+    }, {
+      "name" : "Net Revenue QAGO",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "AGO( %1 , %2 , 1)",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue", "logicalLevel:Retail Sales.Dim Date.Quater" ]
+        }
+      }
+    }, {
+      "name" : "Net Revenue R3M",
+      "dataType" : "NUMERIC",
+      "writeable" : false,
+      "logicalColumnSource" : {
+        "derivedFrom" : "LOGICAL_COLUMNS",
+        "logicalExpression" : {
+          "expressionTemplate" : "PERIODROLLING( %1 , -2, 0)",
+          "expressionObjects" : [ "logicalColumn:Retail Sales.Fact Sales.Net Revenue" ]
+        }
+      }
     } ],
     "logicalTableSources" : [ {
       "name" : "F_SALES",
