@@ -1,0 +1,15 @@
+{
+  "presentationTable" : {
+    "name" : "Customer",
+    "presentationColumns" : [ {
+      "name" : "Customer Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Customer.Customer Key"
+    }, {
+      "name" : "Customer Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Customer.Customer Name"
+    }, {
+      "name" : "Segment",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Customer.Segment"
+    } ]
+  }
+}

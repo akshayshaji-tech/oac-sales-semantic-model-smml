@@ -1,0 +1,45 @@
+{
+  "presentationTable" : {
+    "name" : "Geography",
+    "presentationColumns" : [ {
+      "name" : "Geography Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Geography.Geography Key"
+    }, {
+      "name" : "Region Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Geography.Region Name"
+    }, {
+      "name" : "Country Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Geography.Country Name"
+    }, {
+      "name" : "State Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Geography.State Name"
+    }, {
+      "name" : "City Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Geography.City Name"
+    } ],
+    "hierarchies" : [ {
+      "name" : "Geography Hierarchy",
+      "sourceLogicalTable" : "logicalTable:Retail Sales.Dim Geography",
+      "levels" : [ {
+        "name" : "Total",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Geography.Total"
+      }, {
+        "name" : "Region",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Geography.Region",
+        "displayColumn" : "presentationColumn:Sales Analytics.Geography.Region Name"
+      }, {
+        "name" : "Country",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Geography.Country",
+        "displayColumn" : "presentationColumn:Sales Analytics.Geography.Country Name"
+      }, {
+        "name" : "State",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Geography.State",
+        "displayColumn" : "presentationColumn:Sales Analytics.Geography.State Name"
+      }, {
+        "name" : "City",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Geography.City",
+        "displayColumn" : "presentationColumn:Sales Analytics.Geography.City Name"
+      } ]
+    } ]
+  }
+}

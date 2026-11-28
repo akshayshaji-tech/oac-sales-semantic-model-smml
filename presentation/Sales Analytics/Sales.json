@@ -1,0 +1,66 @@
+{
+  "presentationTable" : {
+    "name" : "Sales",
+    "presentationColumns" : [ {
+      "name" : "Order ID",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Order ID"
+    }, {
+      "name" : "Quantity",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Quantity"
+    }, {
+      "name" : "Discount Amount",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Discount Amount"
+    }, {
+      "name" : "Gross Sales",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Gross Sales"
+    }, {
+      "name" : "Net Revenue",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue"
+    }, {
+      "name" : "COGS",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.COGS"
+    }, {
+      "name" : "Average Selling Price",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Average Selling Price"
+    }, {
+      "name" : "Order Count",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Order Count"
+    }, {
+      "name" : "Gross Margin",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Gross Margin"
+    }, {
+      "name" : "Gross Margin %",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Gross Margin %"
+    }, {
+      "name" : "Net Revenue - All Products",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue - All Products"
+    }, {
+      "name" : "Net Revenue - Category Total",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue - Category Total"
+    }, {
+      "name" : "% of All Products",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.% of All Products"
+    }, {
+      "name" : "% of Category",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.% of Category"
+    }, {
+      "name" : "Net Revenue PY",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue PY"
+    }, {
+      "name" : "Net Revenue YoY %",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue YoY %"
+    }, {
+      "name" : "Net Revenue YTD",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue YTD"
+    }, {
+      "name" : "Net Revenue PYTD",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue PYTD"
+    }, {
+      "name" : "Net Revenue QAGO",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue QAGO"
+    }, {
+      "name" : "Net Revenue R3M",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Fact Sales.Net Revenue R3M"
+    } ]
+  }
+}

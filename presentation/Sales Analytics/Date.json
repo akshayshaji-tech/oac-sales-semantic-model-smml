@@ -1,0 +1,63 @@
+{
+  "presentationTable" : {
+    "name" : "Date",
+    "presentationColumns" : [ {
+      "name" : "Date Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Date Key"
+    }, {
+      "name" : "Full Date",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Full Date"
+    }, {
+      "name" : "Day Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Day Name"
+    }, {
+      "name" : "Day of Month",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Day of Month"
+    }, {
+      "name" : "Month Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Month Key"
+    }, {
+      "name" : "Month Number",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Month Number"
+    }, {
+      "name" : "Month Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Month Name"
+    }, {
+      "name" : "Month",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Month"
+    }, {
+      "name" : "Quarter Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Quarter Key"
+    }, {
+      "name" : "Quarter",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Quarter"
+    }, {
+      "name" : "Year",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Date.Year"
+    } ],
+    "hierarchies" : [ {
+      "name" : "Date Hierarchy",
+      "sourceLogicalTable" : "logicalTable:Retail Sales.Dim Date",
+      "levels" : [ {
+        "name" : "Total",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Date.Total"
+      }, {
+        "name" : "Year",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Date.Year",
+        "displayColumn" : "presentationColumn:Sales Analytics.Date.Year"
+      }, {
+        "name" : "Quater",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Date.Quater",
+        "displayColumn" : "presentationColumn:Sales Analytics.Date.Quarter"
+      }, {
+        "name" : "Month",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Date.Month",
+        "displayColumn" : "presentationColumn:Sales Analytics.Date.Month"
+      }, {
+        "name" : "Day",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Date.Day",
+        "displayColumn" : "presentationColumn:Sales Analytics.Date.Full Date"
+      } ]
+    } ]
+  }
+}

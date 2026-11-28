@@ -1,0 +1,53 @@
+{
+  "presentationTable" : {
+    "name" : "Product",
+    "presentationColumns" : [ {
+      "name" : "Product Key",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Product Key"
+    }, {
+      "name" : "Product SKU",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Product SKU"
+    }, {
+      "name" : "Product Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Product Name"
+    }, {
+      "name" : "Subcategory ID",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Subcategory ID"
+    }, {
+      "name" : "Subcategory Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Subcategory Name"
+    }, {
+      "name" : "Category ID",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Category ID"
+    }, {
+      "name" : "Category Name",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Category Name"
+    }, {
+      "name" : "Unit Price",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Unit Price"
+    }, {
+      "name" : "Unit Cost",
+      "sourceLogicalColumn" : "logicalColumn:Retail Sales.Dim Product.Unit Cost"
+    } ],
+    "hierarchies" : [ {
+      "name" : "Product Hierarchy",
+      "sourceLogicalTable" : "logicalTable:Retail Sales.Dim Product",
+      "levels" : [ {
+        "name" : "Total",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Product.Total"
+      }, {
+        "name" : "Category",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Product.Category",
+        "displayColumn" : "presentationColumn:Sales Analytics.Product.Category Name"
+      }, {
+        "name" : "Subcategory",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Product.Subcategory",
+        "displayColumn" : "presentationColumn:Sales Analytics.Product.Subcategory Name"
+      }, {
+        "name" : "Product",
+        "sourceLogicalLevel" : "logicalLevel:Retail Sales.Dim Product.Product",
+        "displayColumn" : "presentationColumn:Sales Analytics.Product.Product Key"
+      } ]
+    } ]
+  }
+}

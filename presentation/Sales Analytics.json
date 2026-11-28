@@ -1,0 +1,17 @@
+{
+  "subjectArea" : {
+    "name" : "Sales Analytics",
+    "sourceBusinessModel" : "businessModel:Retail Sales",
+    "tableOrder" : [ {
+      "name" : "presentationTable:Sales Analytics.Customer"
+    }, {
+      "name" : "presentationTable:Sales Analytics.Date"
+    }, {
+      "name" : "presentationTable:Sales Analytics.Geography"
+    }, {
+      "name" : "presentationTable:Sales Analytics.Product"
+    }, {
+      "name" : "presentationTable:Sales Analytics.Sales"
+    } ]
+  }
+}
