@@ -95,6 +95,7 @@
     }, {
       "name" : "Month Name",
       "dataType" : "VARCHAR",
+      "sortBy" : "Month Key",
       "writeable" : false,
       "logicalColumnSource" : {
         "derivedFrom" : "PHYSICAL_COLUMNS",
