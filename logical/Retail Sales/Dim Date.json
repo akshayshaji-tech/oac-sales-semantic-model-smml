@@ -80,6 +80,7 @@
     }, {
       "name" : "Month Number",
       "dataType" : "NUMERIC",
+      "sortBy" : "Month Key",
       "writeable" : false,
       "logicalColumnSource" : {
         "derivedFrom" : "PHYSICAL_COLUMNS",
@@ -194,7 +195,8 @@
         "grandTotalLevel" : false,
         "disableAggregateToHigherLevel" : false,
         "primaryKey" : [ "Date Key" ],
-        "displayKey" : "Full Date"
+        "displayKey" : "Full Date",
+        "chronologicalKey" : [ "Full Date" ]
       }, {
         "name" : "Year",
         "numberOfElements" : 3,
