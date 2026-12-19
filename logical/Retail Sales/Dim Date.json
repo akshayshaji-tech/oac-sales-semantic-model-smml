@@ -35,6 +35,7 @@
     }, {
       "name" : "Day Name",
       "dataType" : "VARCHAR",
+      "sortBy" : "Full Date",
       "writeable" : false,
       "logicalColumnSource" : {
         "derivedFrom" : "PHYSICAL_COLUMNS",
@@ -50,6 +51,7 @@
     }, {
       "name" : "Day of Month",
       "dataType" : "NUMERIC",
+      "sortBy" : "Full Date",
       "writeable" : false,
       "logicalColumnSource" : {
         "derivedFrom" : "PHYSICAL_COLUMNS",
@@ -143,6 +145,7 @@
     }, {
       "name" : "Quarter",
       "dataType" : "VARCHAR",
+      "sortBy" : "Quarter Key",
       "writeable" : false,
       "logicalColumnSource" : {
         "derivedFrom" : "PHYSICAL_COLUMNS",
